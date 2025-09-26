@@ -1,0 +1,29 @@
+[project]
+name = "pypi-clickhouse-analytics"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "TBERT31",email = "berteau.thomas@hotmail.fr"}
+]
+readme = "README.md"
+requires-python = ">=3.9,<3.14"
+dependencies = [
+    "fastapi (>=0.117.1,<0.118.0)",
+    "uvicorn (>=0.37.0,<0.38.0)",
+    "clickhouse-connect (>=0.9.2,<0.10.0)",
+    "pydantic-settings (>=2.11.0,<3.0.0)",
+    "httpx (>=0.28.1,<0.29.0)",
+    "redis (>=6.4.0,<7.0.0)",
+    "cachetools (>=6.2.0,<7.0.0)",
+    "pre-commit (>=4.3.0,<5.0.0)"
+]
+
+[tool.poetry]
+packages = [{include = "pypi_clickhouse_analytics", from = "src"}]
+
+[tool.poetry.scripts]
+init_clickhouse = "pypi_clickhouse_analytics.scripts.init_clickhouse:main"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
